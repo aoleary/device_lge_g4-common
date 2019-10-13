@@ -889,7 +889,7 @@ service qcom-c_main-sh /vendor/bin/init.class_main.sh
 service baseband-sh /vendor/bin/init.baseband.sh
     class late_start
     user system
-    seclabel u:r:baseband:s0
+    #seclabel u:r:baseband:s0
     oneshot
     disabled
 
@@ -1022,7 +1022,7 @@ service ril-daemon /vendor/bin/hw/rild
 service wd-ril-daemon /vendor/bin/wrild.sh
     class main
     user root
-    seclabel u:r:wrild:s0
+    #seclabel u:r:wrild:s0
     task_profiles ServiceCapacityLow
     disabled
 
@@ -1075,7 +1075,7 @@ service laserinit /vendor/bin/laser_init
     class late_start
     user root
     group root
-    seclabel u:r:laser_sensor:s0
+    #seclabel u:r:laser_sensor:s0
     oneshot
     task_profiles ServiceCapacityLow
 
@@ -1108,7 +1108,7 @@ service charger /system/bin/charger
     class charger
     group log system graphics
     capabilities SYS_BOOT
-    seclabel u:r:charger:s0
+    #seclabel u:r:charger:s0
 
 service per_proxy /vendor/bin/pm-proxy
     class core
@@ -1203,6 +1203,7 @@ service lge-sensor-sh /vendor/bin/init.msm8992.sensor.sh
     user root
     group root wakelock
     oneshot
+    #seclabel u:r:sensors:s0
 # start sensor daemon as core class [END]
 
 service boot_lc /system/bin/logcat -b all -D -f /cache/boot_lc_full.txt
@@ -1234,12 +1235,12 @@ service kill_pulse /vendor/bin/kill_pulse.sh
 
 service pulseon /vendor/bin/pulse.sh
     user system
-    seclabel u:r:pulse:s0
+    #seclabel u:r:pulse:s0
     oneshot
 
 service pulseoff /vendor/bin/pulse.sh stop
     user system
-    seclabel u:r:pulse:s0
+    #seclabel u:r:pulse:s0
     oneshot
 
 on property:sys.boot_completed=1
