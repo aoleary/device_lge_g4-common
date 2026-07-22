@@ -272,9 +272,9 @@ echo 1 > /proc/sys/vm/watermark_scale_factor
 echo 24576 > /proc/sys/vm/extra_free_kbytes
 
 # PSI signal freshness
-echo 0 > /proc/sys/vm/stat_interval
+echo 1 > /proc/sys/vm/stat_interval
 
-# Set allocstall_threshold to 0 (optimized for PSI)
+# Set allocstall_threshold to 17 (optimized for PSI)
 echo 17 > /sys/module/vmpressure/parameters/allocstall_threshold
 
 # Set kswapd threads
