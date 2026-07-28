@@ -167,7 +167,6 @@ case "$target" in
        echo 500 > /sys/block/mmcblk1/queue/iosched/sync_write_expire
        echo 800 > /sys/block/mmcblk1/queue/iosched/async_write_expire
        echo 8 > /sys/block/mmcblk1/queue/iosched/fifo_batch
-       echo 10 > /sys/block/mmcblk1/queue/iosched/sleep_latency_multiple
 
        echo 256 > /sys/block/mmcblk1/queue/read_ahead_kb
        echo 32 > /sys/block/mmcblk1/queue/nr_requests
