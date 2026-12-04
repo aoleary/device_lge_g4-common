@@ -119,8 +119,8 @@ case "$target" in
 
         echo 2 > /sys/block/mmcblk0/queue/iosched/writes_starved
         echo 200 > /sys/block/mmcblk0/queue/iosched/sync_read_expire
-        echo 450 > /sys/block/mmcblk0/queue/iosched/sync_write_expire
-        echo 700 > /sys/block/mmcblk0/queue/iosched/async_write_expire
+        echo 500 > /sys/block/mmcblk0/queue/iosched/sync_write_expire
+        echo 800 > /sys/block/mmcblk0/queue/iosched/async_write_expire
         echo 4 > /sys/block/mmcblk0/queue/iosched/fifo_batch
 
         echo 128 > /sys/block/mmcblk0/queue/read_ahead_kb
@@ -132,7 +132,7 @@ case "$target" in
        echo maple > /sys/block/mmcblk1/queue/scheduler
 
        echo 1 > /sys/block/mmcblk1/queue/iosched/writes_starved
-       echo 250 > /sys/block/mmcblk1/queue/iosched/sync_read_expire
+       echo 200 > /sys/block/mmcblk1/queue/iosched/sync_read_expire
        echo 500 > /sys/block/mmcblk1/queue/iosched/sync_write_expire
        echo 800 > /sys/block/mmcblk1/queue/iosched/async_write_expire
        echo 8 > /sys/block/mmcblk1/queue/iosched/fifo_batch
