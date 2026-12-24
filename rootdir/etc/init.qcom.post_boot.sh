@@ -80,7 +80,7 @@ case "$target" in
 # configure governor settings for little cluster
         echo schedutil > /sys/devices/system/cpu/cpu0/cpufreq/scaling_governor
         echo 120 > /sys/devices/system/cpu/cpu0/cpufreq/schedutil/up_rate_limit_us
-        echo 600 > /sys/devices/system/cpu/cpu0/cpufreq/schedutil/down_rate_limit_us
+        echo 10000 > /sys/devices/system/cpu/cpu0/cpufreq/schedutil/down_rate_limit_us
         echo 90 > /sys/devices/system/cpu/cpu0/cpufreq/schedutil/hispeed_load
         echo 1440000 > /sys/devices/system/cpu/cpu0/cpufreq/schedutil/hispeed_freq      #Core 4 Maximum Frequency = 1440000
 
@@ -90,7 +90,7 @@ case "$target" in
 # configure governor settings for big cluster
         echo schedutil > /sys/devices/system/cpu/cpu4/cpufreq/scaling_governor
         echo 120 > /sys/devices/system/cpu/cpu4/cpufreq/schedutil/up_rate_limit_us
-        echo 600 > /sys/devices/system/cpu/cpu4/cpufreq/schedutil/down_rate_limit_us
+        echo 10000 > /sys/devices/system/cpu/cpu4/cpufreq/schedutil/down_rate_limit_us
         echo 80 > /sys/devices/system/cpu/cpu4/cpufreq/schedutil/hispeed_load
         echo 1824000 > /sys/devices/system/cpu/cpu4/cpufreq/schedutil/hispeed_freq      #Core 5 Maximum Frequency = 1824MHz
 
@@ -106,30 +106,29 @@ case "$target" in
         echo 1   > /proc/sys/kernel/sched_migration_fixup
 
 # Setup uclamp
-        echo 5 > /dev/cpuctl/background/cpu.uclamp.max
-        echo 30 > /dev/cpuctl/system-background/cpu.uclamp.max
-        echo 50 > /dev/cpuctl/foreground/cpu.uclamp.max
+        echo 20 > /dev/cpuctl/background/cpu.uclamp.max
+        echo 40 > /dev/cpuctl/system-background/cpu.uclamp.max
+        echo max > /dev/cpuctl/foreground/cpu.uclamp.max
         echo 24 > /dev/cpuctl/foreground/cpu.uclamp.min
-        echo 5 > /dev/cpuctl/dex2oat/cpu.uclamp.max
-        echo max > /dev/cpuctl/top-app/cpu.uclamp.min
+        echo 40 > /dev/cpuctl/dex2oat/cpu.uclamp.max
+        echo 20 > /dev/cpuctl/top-app/cpu.uclamp.min
         echo 1 > /dev/cpuctl/top-app/cpu.uclamp.latency_sensitive
-        echo max > /dev/cpuctl/camera-daemon/cpu.uclamp.min
+        echo 40 > /dev/cpuctl/camera-daemon/cpu.uclamp.min
         echo 1 > /dev/cpuctl/camera-daemon/cpu.uclamp.latency_sensitive
 
     #Tune ZRAM
         echo 60 > /proc/sys/vm/swappiness
         echo 1 >  /proc/sys/vm/overcommit_memory
-        echo 1 >  /proc/sys/vm/page-cluster
+        echo 0 >  /proc/sys/vm/page-cluster
 
     # VM tuning
-        echo 5 > /proc/sys/vm/dirty_background_ratio
-        echo 15 > /proc/sys/vm/dirty_ratio
+        echo 33554432 > /proc/sys/vm/dirty_background_bytes
+        echo 134217728 > /proc/sys/vm/dirty_bytes
         echo 1500 > /proc/sys/vm/dirty_expire_centisecs
         echo 1000 > /proc/sys/vm/dirty_writeback_centisecs
 
     # VM cache behaviour
-        echo 0 > /proc/sys/vm/page_cluster
-        echo 1 > /proc/sys/vm/stat_interval
+        echo 10 > /proc/sys/vm/stat_interval
         echo 80 > /proc/sys/vm/vfs_cache_pressure
 
     # PSI / memory pressure tuning
@@ -276,3 +275,6 @@ fi
 # Write heartbeat intervals
 settings put global gcm_heartbeat_interval_ms 900000
 settings put global gcm_heartbeat_interval_ms_wifi 1800000
+
+# lets init.qcom.rc disable process_reclaim
+setprop vendor.post_boot.parsed 1
