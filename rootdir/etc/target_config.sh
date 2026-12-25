@@ -1,6 +1,6 @@
 #!/system/bin/sh
 
-echo 1024 > /proc/sys/kernel/sched_util_clamp_min
+echo 0 > /proc/sys/kernel/sched_util_clamp_min
 
 echo 30 > /proc/sys/kernel/sched_small_task
 echo 15 > /proc/sys/kernel/sched_init_task_load
