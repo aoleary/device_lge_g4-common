@@ -77,9 +77,6 @@ TARGET_USES_QCOM_MM_AUDIO := true
 
 USE_CUSTOM_AUDIO_POLICY := 1
 
-# Apex
-OVERRIDE_TARGET_FLATTEN_APEX := true
-
 # Bluetooth
 BOARD_HAVE_BLUETOOTH := true
 PRODUCT_SOONG_NAMESPACES += hardware/broadcom/libbt
